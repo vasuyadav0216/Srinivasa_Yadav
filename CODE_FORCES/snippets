@@ -195,22 +195,22 @@
 
 
     "binary_Search" : {
-        "prefix": "faaaa",
+        "prefix": "faa",
     "body" :[
         "#include <bits/stdc++.h>",
         "using namespace std;",
         "#define ll long long int",
         "",
-        "bool check(ll m , ll s){",
-            "   return m*(m+3) / 2 >= s;",
+        "bool check($4){",
+            "   $0",
         "}",
         "",
         "ll binary_Search(ll s) {",
-        "   ll l = 0 , r = 1e9;",
+        "   ll l = 0 , r = $2e9;",
             "   while (l < r) {",
                 "       ll mid = l + (r-l) / 2;",
                 "",
-                "    if(check(mid , s)){",
+                "    if(check($3)){",
                     "         r = mid;",
                 "       }",
                 "      else {",
@@ -221,7 +221,7 @@
         "}",
         "   ",
         "int main() {",
-        "",
+        "   $1",
         "}"
         ]
     }
