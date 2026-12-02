@@ -1,0 +1,49 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+ll check(vector<ll> & v, ll h) {
+    ll faa = 0;
+    for (auto &c : v) {
+        if (h > c)
+            faa += h - c;
+    }
+    return faa;
+}
+ll binary_Search(vector<ll> &v , ll maxi , ll k) {
+    ll l = 1, r = maxi + k;  
+    ll d = 1;
+    
+    while (l <= r) {
+        ll mid = (l + r) / 2;
+        if (check(v, mid) <= k) {
+            d = mid;
+            l = mid + 1;
+        } else {
+            r = mid - 1;
+        }
+    }
+    return d;
+}
+
+void solve() {
+    ll n, k;
+    cin >> n >> k;
+    vector<ll> v(n);
+    ll maxi = 0;
+    for (ll i = 0; i < n; i++) {
+        cin >> v[i];
+        maxi = max(maxi, v[i]);
+    }
+    cout << binary_Search(v , maxi , k) << endl;
+}
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    cin.tie(NULL);
+    ll t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+}
