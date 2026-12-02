@@ -1,0 +1,42 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+void solve() {
+    ll n;  cin >> n;
+    vector<pair <ll , ll >> v(n);
+    
+    for(ll i = 0; i < n; i++) {
+        cin >> v[i].first;
+        v[i].second = i + 1;
+    }
+    sort(v.begin() , v.end());
+
+    vector<ll> pre(n),faa;
+    
+    pre[0] = v[0].first;
+    for (ll i = 1; i < n; i++) {
+        pre[i] = pre[i - 1] + v[i].first;
+    }
+
+    for (ll i = n-1; i >= 0; i--) {
+        if(v[i].first <= pre[i-1])
+            faa.push_back(v[i].second);
+        else
+            break;
+    }
+    sort(faa.begin() , faa.end());
+    ll siz = faa.size();
+
+    cout << siz << endl;
+    for (int i = 0; i < siz; i++) {
+        cout << faa[i] << " ";
+    }
+    cout << endl;
+}
+int main() {
+    ll t; cin >> t;
+    while(t--) {
+       solve();
+    }
+}
