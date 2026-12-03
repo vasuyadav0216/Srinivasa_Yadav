@@ -1,0 +1,40 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+bool check(ll mid , ll n){
+    ll k = 0 , sam = n;
+    ll faa = 0;
+    while(n >= 10) {
+        k += mid;
+        n -= mid;
+        faa = n / 10;
+        n -= faa;
+    }
+    while(n < 10){
+        n -= mid;
+        k += mid;
+    }
+    return k > sam/2;
+}
+
+ll binary_Search(ll n) {
+    ll l = 0 , r = n;
+    while (l < r) {
+        ll mid = l + (r - l) / 2;
+        if(check(mid , n)){
+            r = mid;
+        }
+        else {
+            l = mid + 1;
+        }
+    }
+    return l;
+}
+   
+int main() {
+   ll n;
+   cin >> n;
+   cout << binary_Search(n);
+
+}
