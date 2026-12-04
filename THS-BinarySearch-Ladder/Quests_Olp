@@ -1,0 +1,62 @@
+#include<bits/stdc++.h>
+using namespace std;
+#define ll long long int
+bool check(vector<ll> &v , ll d, ll c , ll n , ll mid){
+    ll sum = 0;
+    for(ll i = 0; i < d; i++)
+    {
+        ll idx = i % (mid + 1);
+        if(idx < n)
+        {
+            sum += v[idx];
+        }
+    }
+    return sum >= c;
+}
+ll binary_search(vector<ll> &v , ll d, ll c , ll n) {
+
+    ll l = 0 , r = d + 1;
+    while(l <= r)
+    {
+        ll mid = l + (r - l)/2;
+        ll sum = 0;
+        if(check(v , d , c , n , mid)){
+            l = mid + 1;
+        }
+        else {
+            r = mid - 1;
+        }
+    }
+    return l-1;
+}
+void solve()
+{
+    ll n , c , d;
+    cin >> n >> c >> d;
+    vector<ll> v(n);
+    ll maxi = 0;
+    for (int i = 0; i < n; i++) {
+        cin >> v[i];
+        maxi = max(v[i] , maxi);
+    }
+    sort(v.begin(), v.end() , greater<> ());
+
+
+    if(maxi >= c) {
+        cout << "Infinity" << endl;
+    }
+    else if(maxi * d < c) {
+        cout << "Impossible" << endl;
+    }
+    else {
+        cout << binary_search(v , d , c , n) << endl;
+    }
+}
+int main() {
+
+    ll t;
+    cin >> t;
+    while(t--) {
+        solve();
+    }
+}

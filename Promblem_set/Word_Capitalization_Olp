@@ -1,0 +1,110 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string s; cin >> s;
+    if(s[0] == 'A' || s[0] == 'a') {
+        s[0] = 'A';
+        cout << s;
+    }
+    else if(s[0] == 'B' || s[0] == 'b') {
+        s[0] = 'B';
+        cout << s;
+    }
+    else if(s[0] == 'C' || s[0] == 'c') {
+        s[0] = 'C';
+        cout << s;
+    }
+    else if(s[0] == 'D' || s[0] == 'd') {
+        s[0] = 'D';
+        cout << s;
+    }
+    else if(s[0] == 'E' || s[0] == 'e') {
+        s[0] = 'E';
+        cout << s;
+    }
+    else if(s[0] == 'F' || s[0] == 'f') {
+        s[0] = 'F';
+        cout << s;
+    }
+    else if(s[0] == 'G' || s[0] == 'g') {
+        s[0] = 'G';
+        cout << s;
+    }
+    else if(s[0] == 'H' || s[0] == 'h') {
+        s[0] = 'H';
+        cout << s;
+    }
+    else if(s[0] == 'I' || s[0] == 'i') {
+        s[0] = 'I';
+        cout << s;
+    }
+    else if(s[0] == 'J' || s[0] == 'j') {
+        s[0] = 'J';
+        cout << s;
+    }
+    else if(s[0] == 'K' || s[0] == 'k') {
+        s[0] = 'K';
+        cout << s;
+    }
+    else if(s[0] == 'L' || s[0] == 'l') {
+        s[0] = 'L';
+        cout << s;
+    } 
+    else if(s[0] == 'M' || s[0] == 'm') {
+        s[0] = 'M';
+        cout << s;
+    }
+    else if(s[0] == 'N' || s[0] == 'n') {
+        s[0] = 'N';
+        cout << s;
+    }
+    else if(s[0] == 'O' || s[0] == 'o') {
+        s[0] = 'O';
+        cout << s;
+    }
+    else if(s[0] == 'P' || s[0] == 'p') {
+        s[0] = 'P';
+        cout << s;
+    }
+    else if(s[0] == 'Q' || s[0] == 'q') {
+        s[0] = 'Q';
+        cout << s;
+    }
+    else if(s[0] == 'R' || s[0] == 'r') {
+        s[0] = 'R';
+        cout << s;
+    }
+    else if(s[0] == 'S' || s[0] == 's') {
+        s[0] = 'S';
+        cout << s;
+    }
+    else if(s[0] == 'T' || s[0] == 't') {
+        s[0] = 'T';
+        cout << s;
+    }
+    else if(s[0] == 'U' || s[0] == 'u') {
+        s[0] = 'U';
+        cout << s;
+    }
+    else if(s[0] == 'V' || s[0] == 'v') {
+        s[0] = 'V';
+        cout << s;
+    }
+    else if(s[0] == 'W' || s[0] == 'w') {
+        s[0] = 'W';
+        cout << s;
+    }
+    else if(s[0] == 'X' || s[0] == 'x') {
+        s[0] = 'X';
+        cout << s;
+    }
+    else if(s[0] == 'Y' || s[0] == 'y') {
+        s[0] = 'Y';
+        cout << s;
+    }
+    else if(s[0] == 'Z' || s[0] == 'z') {
+        s[0] = 'Z';
+        cout << s;
+    }
+}
