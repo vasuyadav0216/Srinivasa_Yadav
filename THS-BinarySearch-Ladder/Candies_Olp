@@ -3,13 +3,13 @@ using namespace std;
 #define ll long long int
 bool check(ll mid , ll n){
     ll candies = n;
-    ll vasya = 0 , prety = 0;
-    while(n != 0 && n > 10){
+    ll vasya = 0 , Petya  = 0;
+    while(n > 0 && n > 10){
         n -= mid;
         vasya += mid;
         if(n >= 10){
-            prety = n / 10;
-            n -= prety;
+            Petya  = n/10;
+            n -= Petya ;
         }
     }
     vasya += n;
