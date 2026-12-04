@@ -245,12 +245,13 @@
             "   sort(v.begin(), v.end());",
             "   ",
             "   cout << binary_Search(v , k , n) << endl;",
+            "}",
             "",
             "int main() {",
             "",
             "   ll t; cin >> t;",
             "   while(t--) {",
-            "       solve()",
+            "       solve();",
             "   }",
             "}"
         ]
