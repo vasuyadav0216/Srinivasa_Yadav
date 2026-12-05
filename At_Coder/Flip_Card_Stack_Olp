@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+    int a , b;
+    cin >> a >> b;
+    vector<int> v(b);
+    for (int i = 0; i < b; i++) {
+        cin >> v[i];
+    }
+    vector<int>v1(a);
+    for (int i = 0; i < a; i++) {
+        v1[i] = i + 1;
+    }
+    vector<int> ma(a , 0);
+
+    for (int i = 0; i < b; i++) {
+        reverse(v1.begin() , v1.begin() + v[i]);
+        for (int j = 0; j < v[i]; j++) {
+            ma[v1[j]] = 1 - ma[v1[j]];
+        }
+    }
+    for (int i = 0; i < a; i++) {
+        if(ma[v1[i]] == 1){
+            v1[i] = -(v1[i]);
+        }
+        cout << v1[i] << endl;
+    }
+}
