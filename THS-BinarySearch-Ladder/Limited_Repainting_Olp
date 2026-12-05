@@ -26,7 +26,7 @@ bool check(ll mid , vector<ll> &v ,ll n , string s , ll k){
 }
 
 ll binary_search(ll n , vector<ll> &v , string s , ll k) {
-    ll l = 0 , r = 3e5;
+    ll l = 0 , r = 1e9;
     while (l < r)
     {
         ll mid = l + (r - l) / 2;
@@ -40,9 +40,9 @@ ll binary_search(ll n , vector<ll> &v , string s , ll k) {
     return l;
 }
 void solve() {
+
     ll n , k;  cin >> n >> k;
-    string s;
-    cin >> s;
+    string s; cin >> s;
     vector<ll> v(n);
     for(ll i = 0; i < n; i++) {
        cin >> v[i];
@@ -50,6 +50,7 @@ void solve() {
     cout << binary_search(n , v , s , k) << endl;
 }
 int main() {
+
     ll t; cin >> t;
     while(t--) {
        solve();
