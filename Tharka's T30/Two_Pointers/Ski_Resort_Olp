@@ -2,11 +2,13 @@
 using namespace std;
 #define ll long long int
 
-ll faa(ll n , ll k){
-    return (((n - k + 1) * (n - k + 2))/2);
+ll faa(ll n , ll k) {
+    ll g = ((n - k + 1) * (n - k + 2))/2;
+    return g;
 }
 
 void solve() {
+
     ll n , k , q;  cin >> n >> k >> q;
     vector<ll> v(n);
     for(ll i = 0; i < n; i++) {
@@ -15,19 +17,20 @@ void solve() {
     ll sum = 0;
     for (ll i = 0; i < n; i++) {
         ll j = i;
-        while (j < n && v[i] <= q) {
+        while (j < n && v[j] <= q) {
             j++;
         }
-        j--;
+        j-=1;
         sum += faa((j - i + 1) , k);
-        i = j;
+        i = j + 1;
     }
     cout << sum << endl;
-    
 }
 int main() {
+
     std::ios::sync_with_stdio(false);
     cin.tie(NULL);
+    
     ll t; cin >> t;
     while(t--) {
        solve();
