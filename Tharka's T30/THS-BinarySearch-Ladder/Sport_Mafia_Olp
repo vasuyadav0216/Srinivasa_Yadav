@@ -2,8 +2,8 @@
 using namespace std;
 #define ll long long int
 
-bool check(ll m , ll s){
-   return m*(m+3) / 2 >= s;
+bool check(ll n , ll s){
+   return n*(n+3) / 2 >= s;
 }
 
 ll binary_Search(ll s) {
