@@ -1,43 +1,63 @@
 #include <bits/stdc++.h>
 using namespace std;
 #define ll long long int
-#define pb push_back
 
-bool check(ll mid , vector<ll> &v , ll k , ll n){
+bool check(ll mid , vector<ll> &v , ll n , ll k) {
 
+    if(mid == n + 1) return false;
+
+    vector<ll> ss;
+
+    for (int i = 0; i < n; i++) {
+        ss.push_back((v[i] + (mid * (i+1))));
+    }
+    sort(ss.begin() , ss.end());
+
+    ll faa = 0;
+    for (int i = 0; i < mid; i++) {
+        faa += ss[i];
+    }
+    return (faa > k);
 }
 
-ll binary_Search(vector<ll> &v , ll k , ll n) {
-    ll l = 0 , r = n;
-    while (l < r) {
-        ll mid = l + (r-l) / 2;
+ll binary_Search(vector<ll> &v , ll n , ll k) {
+    ll l = 0 , r = n + 1;
+    while(l < r) {
+        ll mid = l + (r - l) / 2;
 
-        if(check(mid , v , k , n)){
+        if(check(mid , v , n , k)) {
             r = mid;
         }
         else {
             l = mid + 1;
         }
     }
-    return l;
+    return l - 1;
 }
 
 void solve() {
-   ll n , k;
-   cin >> n >> k;
-   vector<ll> v(n);
-   for (ll i = 0; i < n; i++) {
-       cin >> v[i];
-   }
-   sort(v.begin(), v.end());
-   
-   cout << binary_Search(v , k , n) << endl;
+    ll n , k;
+    cin >> n >> k;
+    vector<ll> v(n);
+    for (int i = 0; i < n; i++) {
+        cin >> v[i];
+    }
+
+    vector<ll> ss;
+    ll g = binary_Search(v , n , k) , faa = 0;
+
+    for (int i = 0; i < n; i++) {
+        ss.push_back(v[i] + ((i+1) * g));
+    }
+    sort(ss.begin() , ss.end());
+    for (int i = 0; i < g; i++) {
+        faa += ss[i];
+    }
+
+    cout << g << " " << faa << endl;
+
 }
 
 int main() {
-
-   ll t; cin >> t;
-   while(t--) {
-       solve();
-   }
+    solve();
 }
