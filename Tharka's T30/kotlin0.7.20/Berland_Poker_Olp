@@ -1,0 +1,17 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+int main() {
+    
+    ll t; cin >> t;
+    while(t--) {
+        ll n , m  , k;
+        cin >> n >> m >> k;
+        ll faa = n / k , count = min(m , faa) , g = m - count;
+        
+        ll p = (g + k - 2) / (k - 1);
+
+        cout << count - p << endl;
+    }
+}

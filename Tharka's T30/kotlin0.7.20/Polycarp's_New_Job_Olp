@@ -1,0 +1,37 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+
+
+int main() {
+
+    ll t, cx, cy;
+    string s;
+	ll x, y; cin >> t;
+	while(t--) {
+		cin >> s >> x >> y;
+		if(s == "+") {
+			if(x > y) {
+                swap(x, y);
+            }
+			cx = max(cx, x); 
+            cy = max(cy, y);
+		}
+		if(s == "?") {
+
+			if(x > y) {
+                swap(x, y);
+            }
+
+			if(x >= cx && y >= cy) {
+                cout << "YES" << endl;
+            }
+
+			else {
+                cout<<"NO" << endl;
+            }
+		}
+	}
+}
+

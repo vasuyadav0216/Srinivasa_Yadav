@@ -1,0 +1,38 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+#define ll long long int
+
+int main() {
+    ll n;
+    cin >> n;
+
+    vector<ll> a(n);
+    for (ll i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    long long min = -1;
+
+    for (ll i = 0; i < n; i++) {
+        vector<ll> v;
+        for (ll j = 0; j < n; j++) {
+            if (i != j) {
+                v.push_back(a[j]);
+            }
+        }
+
+        ll mx = *max_element(v.begin(), v.end());
+        ll mn = *min_element(v.begin(), v.end());
+
+        ll current = mx - mn;
+
+        if (min == -1 || current < min) {
+            min = current;
+        }
+    }
+
+    cout << min << endl;
+
+    return 0;
+}

@@ -5,15 +5,17 @@ using namespace std;
 void solve() {
     ll n , k;  cin >> n >> k;
     string s; cin >> s;
+
     ll white_count = 0;
     for (ll i = 0; i < k; i++) {
         if(s[i] == 'W') 
         white_count++;
     }
+
     ll minimum_whites = white_count;
     for (ll i = k; i < n; i++) {
         if(s[i] == 'W') white_count++;
-        if(s[k-i] == 'W') white_count--;
+        if(s[i-k] == 'W') white_count--;
 
         minimum_whites = min(minimum_whites , white_count);
     }
@@ -21,8 +23,7 @@ void solve() {
     
 }
 int main() {
-    std::ios::sync_with_stdio(false);
-    cin.tie(NULL);
+
     ll t; cin >> t;
     while(t--) {
        solve();
