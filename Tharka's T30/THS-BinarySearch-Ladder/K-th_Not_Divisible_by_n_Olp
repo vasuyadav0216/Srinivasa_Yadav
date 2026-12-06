@@ -1,0 +1,37 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+bool check(ll mid , ll n , ll k) {
+
+    return (mid - (mid / n)) < k;
+    
+}
+ll binary_search(ll n , ll k) {
+    ll l = 1 , r = 2 * k;
+    while(l < r) {
+        ll mid = l + (r - l) / 2;
+        if(check(mid , n , k)) {
+            l = mid + 1;
+        }
+        else {
+            r = mid;
+        }
+    }
+    return l;
+}
+void solve() {
+
+    ll n , k;  cin >> n >> k;
+
+    cout << binary_search(n , k) << endl;
+}
+int main() {
+
+    std::ios::sync_with_stdio(false);
+    cin.tie(NULL);
+    
+    ll t; cin >> t;
+    while(t--) {
+       solve();
+    }
+}
