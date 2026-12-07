@@ -1,0 +1,26 @@
+#include <iostream>
+using namespace std;
+#define ll long long int
+
+int main() {
+    char c[101];
+    cin >> c;
+    ll faa = 0;
+    bool g[26] = {false};
+
+    for (ll i = 0; c[i] != '\0'; i++) {
+        ll idx = c[i] - 'a';
+        if (!g[idx]) {
+            g[idx] = true;
+            faa++;
+        }
+    }
+
+    if (faa % 2 == 0) {
+        cout << "CHAT WITH HER!" << endl;
+    } 
+    else {
+        cout << "IGNORE HIM!" << endl;
+    }
+
+}

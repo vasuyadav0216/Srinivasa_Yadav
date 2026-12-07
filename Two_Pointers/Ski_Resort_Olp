@@ -1,0 +1,34 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+int main() {
+
+    ll t; cin >> t;
+    while(t--) {
+        ll n , days , q;  cin >> n >> days >> q;
+
+        vector<ll> v(n);
+        for(ll i = 0; i < n; i++) {
+            cin >> v[i];
+        }
+        ll sum = 0;
+        ll count = 0;
+
+
+        v.push_back(q+1);
+        for (ll i = 0; i < v.size(); i++) {
+            if(v[i] <= q) {
+                count++;
+            }
+            else {
+                if(count >= days) {
+                    count = count - days + 1;
+                    sum += (count * (count + 1))/2;
+                }
+                count = 0;
+            }
+        }
+        cout << sum << endl;
+    }
+}

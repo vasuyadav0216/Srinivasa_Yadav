@@ -1,0 +1,13 @@
+#include <iostream>
+using namespace std;
+#define ll long long int
+
+int main() 
+{
+    ll k , n , w;
+    cin >> k >> n >> w;
+    ll res = max(0LL , (w) * (w + 1) / 2 * k - n);
+ 
+    cout << res << endl;
+ 
+}

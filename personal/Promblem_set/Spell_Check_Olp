@@ -1,0 +1,21 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+int main() {
+    ll t; cin >> t;
+    set<char> same = {'T', 'i', 'm', 'u', 'r'};
+    while (t--){
+        ll n; cin >> n;
+        string s; cin >> s;
+
+        set<char> faa;
+        for (char c : s) faa.insert(c);
+        if(faa == same && n == 5) {
+            cout << "YES\n";
+        }
+        else {
+            cout << "NO\n";
+        }
+    }
+}
