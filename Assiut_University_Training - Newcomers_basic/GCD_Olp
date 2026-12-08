@@ -1,0 +1,10 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+int main() {
+
+   ll j , k;
+   cin >> j >> k;
+   cout << __gcd(j , k) << endl;
+}
