@@ -1,0 +1,36 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+int main() {
+    ll t; cin >> t;
+    while (t--) {
+        ll n;
+        cin >> n;
+        ll a = 0, b = 0;
+        ll count = 0;
+        for (ll i = 0; i <n ; i++) {
+            ll x; cin >> x;
+            if (i % 2 == 0) {
+                a++;
+            }
+            if (x % 2 == 0) {
+                a--;
+            }
+            if (i % 2 == 1) {
+                b++;
+            }
+            if (x % 2 == 1) {
+                b--;
+            }
+            if (i % 2 != x % 2) {
+                count++;
+            }
+        }
+        if (a || b) {
+            cout << "-1" << endl;
+        }
+        else {
+            cout << (count / 2) << endl;
+        }
+    }
+}
