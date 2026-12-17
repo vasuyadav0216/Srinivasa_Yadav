@@ -1,0 +1,35 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) (v).begin() , (v).end()
+#define rev(v) ((v).rbegin() , (v).rend())
+#define For(i , a, b) for (int (i) = (a); (i) < (b); (i)++)
+
+ll max_element(ll index , ll n , vector<ll> &v) {
+
+    if(index == n-1) {
+        return v[index];
+    }
+    return max(v[index] , max_element(index + 1 , n , v));
+}
+void solve() {
+    ll n;
+    cin >> n;
+    vector<ll> v(n);
+    for(ll i = 0; i < n; i++) {
+       cin >> v[i];
+    }
+    cout << max_element(0 , n , v);
+}
+int main() {
+    std::ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    ll t = 1;
+    // cin >> t;
+    while(t--) {
+       solve();
+    }
+}

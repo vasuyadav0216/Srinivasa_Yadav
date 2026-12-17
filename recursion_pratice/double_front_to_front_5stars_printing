@@ -1,0 +1,39 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) sort((v).begin() , (v).end())
+#define rev(v) sort((v).rbegin() , (v).rend())
+#define For(i , a, b) for (int (i) = (a); (i) < (b); (i)++)
+
+void print(ll n) {
+    For(i , 0 , n) {
+        cout << "*";
+    }
+    cout << endl;
+}
+void star(ll n , ll index) {
+
+    if(index == n) {
+        return;
+    }
+    print(index + 1);
+    star(n , index + 1);
+    print(index + 1);
+
+}
+void solve() {
+    ll n; cin >> n;
+    star(n , 0);
+}
+int main() {
+    std::ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    ll t = 1;
+    // cin >> t;
+    while(t--) {
+       solve();
+    }
+}
