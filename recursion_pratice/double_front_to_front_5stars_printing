@@ -20,7 +20,7 @@ void star(ll n , ll index) {
     }
     print(index + 1);
     star(n , index + 1);
-    print(index + 1);
+    print(index);
 
 }
 void solve() {
