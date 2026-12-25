@@ -1,0 +1,50 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) sort((v).begin() , (v).end())
+#define rev(v) sort((v).rbegin() , (v).rend())
+#define For(i , a, b) for (int (i) = (a); (i) < (b); (i)++)
+
+void solve() {
+    ll p , n , i = 0;
+    cin >> p >> n;
+    ll d = n % 4;
+
+    if(p % 2 == 0) {
+        if(d == 1) {
+            p-=n;
+        }
+        else if(d == 2) {
+            p+=1;
+        }
+        else if(d == 3) {
+            p += n + 1;
+        }
+    }
+
+    else {
+        if(d == 1) {
+            p+=n;
+        }
+        else if(d == 2) {
+            p-=1;
+        }
+        else if(d == 3) {
+            p -= n + 1;
+        }
+    }
+    cout << p << endl;
+}
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    ll tc = 1;
+    cin >> tc;
+    while(tc--) {
+       solve();
+    }
+}
