@@ -1,0 +1,30 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) sort((v).begin() , (v).end())
+#define rev(v) sort((v).rbegin() , (v).rend())
+#define For(i , a, b) for (int (i) = (a); (i) < (b); (i)++)
+
+ll count_digits(ll n) {
+    if(n == 0) {
+        return 0;
+    }
+
+    return 1 + count_digits(n/10);
+}
+void solve() {
+    ll n; cin >> n;
+    cout << count_digits(n);
+}
+int main() {
+    std::ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    ll t = 1;
+    // cin >> t;
+    while(t--) {
+       solve();
+    }
+}

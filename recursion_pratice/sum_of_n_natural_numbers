@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) (v).begin() , (v).end()
+#define rev(v) ((v).rbegin() , (v).rend())
+#define For(i , a, b) for (int (i) = (a); (i) < (b); (i)++)
+
+ll sum_elements(ll n) {
+    if(n == 1) {
+        return 1;
+    }
+
+    return n + sum_elements(n - 1);
+}
+void solve() {
+    ll n; cin >> n;
+    cout << sum_elements(n);
+    
+}
+int main() {
+    std::ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    ll t = 1;
+    // cin >> t;
+    while(t--) {
+       solve();
+    }
+}
