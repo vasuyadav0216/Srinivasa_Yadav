@@ -1,0 +1,47 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) sort((v).begin() , (v).end())
+#define rev(v) sort((v).rbegin() , (v).rend())
+#define For(i , a, b) for (int (i) = (a); (i) < (b); (i)++)
+
+void even(vector<ll> &v , ll n , ll index)
+{
+    if(index == n) {
+        return;
+    }
+    even(v , n , index + 1);
+
+    vector<ll> k;
+    if(index % 2 == 0) {
+        k.push_back(v[index]);
+    }
+
+    for (int i = 0; i < sz(k); i++) {
+        cout << k[i] << " ";
+    }
+}
+
+void solve() {
+
+    ll n; 
+    cin>>n;
+    vector<ll> v(n);
+    For(i , 0 , n){
+        cin>>v[i];   
+    }
+    even(v , n , 0);
+    
+}
+int main() {
+    std::ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    ll t = 1;
+    // cin >> t;
+    while(t--) {
+       solve();
+    }
+}

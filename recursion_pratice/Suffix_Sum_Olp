@@ -1,0 +1,36 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) sort((v).begin() , (v).end())
+#define rev(v) sort((v).rbegin() , (v).rend())
+#define For(i , a, b) for (int (i) = (a); (i) < (b); (i)++)
+
+ll Suffix_sum(vector<ll> &v, ll n , ll idx , ll k) {
+    if(idx == 0) {
+        return v[idx];
+    }
+    if(k <= 0) {
+        return 0;
+    }
+    return v[idx] + Suffix_sum(v, n, idx - 1, k - 1);
+}
+
+void solve() {
+    ll n , k;  cin >> n >> k;
+    vector<ll> v(n);
+    For(i , 0 , n) {
+       cin >> v[i];
+    }
+    cout << Suffix_sum(v , n , n - 1 , k) << endl;
+}
+int main() {
+    ios_base::sync_with_stdio(false); 
+    cin.tie(NULL);
+    ll t = 1;
+    // cin >> t;
+    while(t--) {
+       solve();
+    }
+}
