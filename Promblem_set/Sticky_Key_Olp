@@ -1,0 +1,27 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) sort((v).begin() , (v).end())
+#define rev(v) sort((v).rbegin() , (v).rend())
+#define For(i , a , b , c) for (int (i) = (a); (i) < (b); (i)+=(c))
+
+int main() 
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    ll t;
+    cin >> t;
+    while(t--) {
+        ll n; string s;
+        cin >> n >> s;
+        ll ans = 0;
+        for (ll i = 0; i + 1 < static_cast<int>(s.size()); ++i) {
+            if (s[i] == s[i + 1] && (i == 0 || s[i - 1] != s[i])) {
+                ++ans;
+            }
+        }
+        cout << ans << '\n';
+    }
+}

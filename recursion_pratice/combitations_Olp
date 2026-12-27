@@ -1,0 +1,36 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define sort(v) sort((v).begin() , (v).end())
+#define rev(v) reverse((v).begin() , (v).end())
+#define faa(v)  ((v).begin() , (v).end())
+#define For(i , a, b) for (int (i) = (a); (i) < (b); (i)++)
+
+void func(string s , string current , ll index) {
+    if(index == sz(s)) {
+        cout << current << endl;
+        return;
+    }
+
+    func(s , current + s[index] , index + 1);
+    
+    func(s , current , index + 1);
+}
+void solve() {
+
+    string s; cin >> s;    
+
+    func(s , "" , 0);
+}
+int main() {
+    std::ios::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    ll t = 1;
+    // cin >> t;
+    while(t--) {
+       solve();
+    }
+}

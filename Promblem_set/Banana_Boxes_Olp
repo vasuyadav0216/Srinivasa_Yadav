@@ -1,0 +1,29 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define df double
+#define pb(a) push_back(a)
+#define all(a) sort((a).rbegin() , (a).rend())
+#define sz(a) (ll)(a).size()
+#define faa(a) sort((a).begin() , (a).end())
+#define we(a) while(a--)
+#define For(i , a, b) for (ll (i) = (a); (i) < (b); (i)++)
+
+int main() {
+    ll t; cin >> t;
+    we(t) {
+        ll n; cin >> n;
+        vector<ll> v(n + 1);
+        for (ll i = 0; i < n; i++) {
+            ll k; cin >> k;
+            v[k] = i + 1;
+        }
+
+        ll faa = 0 , count = 1;
+        for (ll i = n; i > 0; i--) {
+            faa += abs(count - v[i]);
+            count = v[i];
+        }
+        cout << faa << endl;
+    }
+}

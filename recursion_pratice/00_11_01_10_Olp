@@ -1,0 +1,37 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) sort((v).begin() , (v).end())
+#define rev(v) sort((v).rbegin() , (v).rend())
+#define For(i , a , b , c) for (int (i) = (a); (i) < (b); (i)+=(c))
+void func(string s , ll k) {
+    if(sz(s) == k) {
+        cout << s << endl;
+        return;
+    }
+
+    s.pb('0');
+    func(s , k);
+    s.pop_back();
+    s.pb('1');
+    func(s , k);
+    return;
+}
+
+void solve() {
+    ll n; cin >> n;
+    string s = "";
+    func(s , n);
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    ll t = 1;
+    // cin >> t;
+    while (t--) {
+        solve();
+    }
+}

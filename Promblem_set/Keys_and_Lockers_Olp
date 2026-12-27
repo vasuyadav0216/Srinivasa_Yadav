@@ -1,0 +1,33 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define df double
+#define pb(a) push_back(a)
+#define all(a) sort((a).rbegin() , (a).rend())
+#define sz(a) (ll)(a).size()
+#define faa(a) sort((a).begin() , (a).end())
+#define we(a) while(a--)
+#define For(i , a, b) for (ll (i) = (a); (i) < (b); (i)++)
+
+int main() {
+    ll t; cin >> t;
+    we(t) {
+        ll n; cin >> n;
+        vector<ll> v(n);
+        For(i , 0 , n) {
+            cin >> v[i];
+        }
+        ll mini = INT_MAX;
+        For(i , 0 , n) {
+            if(v[i] % 3 != 2) {
+                mini = min(mini , v[i]);
+            }
+        }
+        if(mini == INT_MAX) {
+            cout << "-1" << endl;
+        }
+        else {
+            cout << mini << endl;
+        }
+    }
+}
