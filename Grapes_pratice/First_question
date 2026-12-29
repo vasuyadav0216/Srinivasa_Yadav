@@ -1,0 +1,44 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) sort((v).begin() , (v).end())
+#define rev(v) sort((v).rbegin() , (v).rend())
+#define For(i , a , b) for (int (i) = (a); (i) < (b); (i)++)
+vector<vector<ll>> g(1e6);
+vector<ll> visited(1e6);
+
+void dfs(ll nodes) {
+    visited[nodes] = 1;
+    cout << nodes << "--> ";
+    for (auto &nei : g[nodes]) {
+        // cout << nei << " , ";
+        if(!visited[nei]) {
+            dfs(nei);
+        }
+    }
+    // cout << endl;
+
+}
+void solve() {
+    ll n , m; cin >> n >> m;
+    while(m--) {
+        ll a , b;
+        cin >> a >> b;
+        g[a].pb(b);
+        g[b].pb(a);
+    }
+    dfs(1);
+}
+ 
+int main() {
+    ios_base::sync_with_stdio(0);
+    cin.tie(0);
+
+    ll T = 1;
+    // cin >> T;
+    while(T--) {
+        solve();
+    }
+}
