@@ -1,0 +1,26 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+int main() 
+{
+    ll t;
+    cin >> t;
+    while(t--){
+        ll n , k , p;
+        cin >> n >> k >> p;
+        vector<ll> v(n);
+        for (int i = 0; i < n; i++) {
+            cin >> v[i];
+        }
+        sort(v.begin() , v.end());
+        ll ans = 0 , x = 0;
+        for (int i = n-1; i >= 0; i--) {
+            x += v[i];
+            ll tans = x;
+            tans += (i / k) * p;
+            ans = max(ans , tans);
+        }
+        ans = max(ans , n / k * p);
+        cout << ans << endl;
+    }
+}

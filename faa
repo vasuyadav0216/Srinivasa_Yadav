@@ -1,0 +1,36 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+#define pb(a) push_back(a)
+#define sz(a) (ll)(a).size()
+#define all(v) sort((v).begin() , (v).end())
+#define rev(v) sort((v).rbegin() , (v).rend())
+#define For(i , a , b) for (int (i) = (a); (i) < (b); (i)++)
+
+void solve() {
+    ll n , m;
+    cin >> n >> m;
+    ll faa = 0 , haa = 0 , ans  = 0;
+     while(n--) {
+        ll A, B;
+        cin >> A >> B;
+        if ((A - faa) % 2 == (B + 2 - haa) % 2) {
+            ans += A - faa;
+        } 
+        else {
+            ans += A - faa - 1;
+        }
+        faa = A; haa = B;
+    }
+    ans += m - faa;
+    cout << ans << endl;
+}
+
+int main() {
+	
+    ll t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+}

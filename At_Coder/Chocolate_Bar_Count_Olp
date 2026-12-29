@@ -2,9 +2,8 @@
 using namespace std;
 
 int main() {
-
     int n , m;
     cin >> n >> m;
     cout << (30-n)*(30 - m);
-    
+
 }
